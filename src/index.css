@@ -1,13 +1,162 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #F8EBC6;
+  --card-grad-start: #FBE39A;
+  --card-grad-end: #CAAF63;
+  --neon-border: #E5CD87;
+  --text-card: #0D0D07;
+  --text-page: #DDBF6A;
+  --btn-grad-end: #DDBF6A;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  padding: 0;
+  min-height: 100%;
+  background-color: #F8EBC6;
+  color: #DDBF6A;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Cards: Linear Gradient (#FBE39A -> #CAAF63) + #E5CD87 Neon Border Lines + #0D0D07 Text */
+.neon-card {
+  background: linear-gradient(145deg, #FBE39A 0%, #CAAF63 100%);
+  color: #0D0D07;
+  border: 2px solid #E5CD87;
+  box-shadow:
+    0 0 7px #E5CD87,
+    0 0 18px rgba(229, 205, 135, 0.9),
+    0 0 32px rgba(202, 175, 99, 0.55),
+    inset 0 0 12px rgba(251, 227, 154, 0.65);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.neon-card-interactive {
+  cursor: pointer;
+}
+
+.neon-card-interactive:hover {
+  transform: translateY(-4px);
+  border-color: #E5CD87;
+  box-shadow:
+    0 0 10px #E5CD87,
+    0 0 26px rgba(229, 205, 135, 1),
+    0 0 42px rgba(202, 175, 99, 0.78),
+    0 12px 24px rgba(13, 13, 7, 0.14),
+    inset 0 0 16px rgba(251, 227, 154, 0.85);
+}
+
+.neon-card-interactive:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.neon-image-frame {
+  border: 1.5px solid #E5CD87;
+  box-shadow:
+    0 0 8px rgba(229, 205, 135, 0.85),
+    0 0 16px rgba(202, 175, 99, 0.45);
+}
+
+/* Back & Next Arrow Circle Buttons: Linear Design (#FBE39A & #DDBF6A) + #E5CD87 Border */
+.arrow-circle-btn {
+  background: linear-gradient(135deg, #FBE39A 0%, #DDBF6A 100%);
+  color: #0D0D07;
+  border: 1.5px solid #E5CD87;
+  box-shadow:
+    0 0 8px rgba(229, 205, 135, 0.85),
+    0 4px 10px rgba(13, 13, 7, 0.1);
+  transition: all 200ms ease;
+}
+
+.arrow-circle-btn:hover {
+  box-shadow:
+    0 0 14px #E5CD87,
+    0 6px 14px rgba(13, 13, 7, 0.16);
+}
+
+/* Other UI Elements: #E5CD87 Borders */
+.neon-pill {
+  background-color: #F8EBC6;
+  color: #0D0D07;
+  border: 1.5px solid #E5CD87;
+  box-shadow: 0 0 6px rgba(229, 205, 135, 0.65);
+}
+
+.neon-btn {
+  background: linear-gradient(135deg, #FBE39A 0%, #DDBF6A 100%);
+  color: #0D0D07;
+  border: 1.5px solid #E5CD87;
+  box-shadow: 0 0 8px rgba(229, 205, 135, 0.75);
+  transition: all 200ms ease;
+}
+
+.neon-btn:hover {
+  filter: brightness(1.03);
+  box-shadow: 0 0 14px #E5CD87;
+}
+
+.neon-btn-dark {
+  background-color: #0D0D07;
+  color: #F8EBC6;
+  border: 1.5px solid #E5CD87;
+  box-shadow: 0 0 10px rgba(229, 205, 135, 0.65);
+  transition: all 200ms ease;
+}
+
+.neon-btn-dark:hover {
+  opacity: 0.92;
+  box-shadow: 0 0 16px #E5CD87;
+}
+
+/* Smooth view entrance animation */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-enter {
+  animation: fadeSlideUp 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(202, 175, 99, 0.2);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CAAF63;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #DDBF6A;
 }
