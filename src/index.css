@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --bg-page: #F8EBC6;
-  --card-grad-start: #FBE39A;
-  --card-grad-end: #CAAF63;
-  --neon-border: #E5CD87;
-  --text-card: #0D0D07;
-  --text-page: #DDBF6A;
-  --btn-grad-end: #DDBF6A;
+  --bg-papyrus: #F8EBC6;
+  --egypt-gold: #9A7225;
+  --egypt-gold-bright: #E5B340;
+  --egypt-flame: #ff4000;
+  --egypt-ink: #1A120B;
+  --egypt-ink-muted: #5C4424;
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: rgba(255, 64, 0, 0.2);
 }
 
 html,
@@ -22,30 +22,35 @@ body {
   padding: 0;
   min-height: 100%;
   background-color: #F8EBC6;
-  color: #DDBF6A;
+  color: #1A120B;
   font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .font-display {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Cinzel', Georgia, serif;
 }
 
-/* Cards: Linear Gradient (#FBE39A -> #CAAF63) + #E5CD87 Neon Border Lines + #0D0D07 Text */
+/* Ancient Egyptian Stela Card: NO background color, double-line border + Neon Glow + 3D Shadow */
 .neon-card {
-  background: linear-gradient(145deg, #FBE39A 0%, #CAAF63 100%);
-  color: #0D0D07;
-  border: 2px solid #E5CD87;
+  position: relative;
+  background: transparent;
+  color: #1A120B;
+  border: 2px solid #9A7225;
+  outline: 1.5px solid rgba(229, 179, 64, 0.65);
+  outline-offset: 4px;
   box-shadow:
-    0 0 7px #E5CD87,
-    0 0 18px rgba(229, 205, 135, 0.9),
-    0 0 32px rgba(202, 175, 99, 0.55),
-    inset 0 0 12px rgba(251, 227, 154, 0.65);
+    0 0 8px rgba(229, 179, 64, 0.85),
+    0 0 20px rgba(255, 115, 0, 0.35),
+    inset 0 0 10px rgba(229, 179, 64, 0.35),
+    0 6px 0 rgba(154, 114, 37, 0.42),
+    0 14px 26px rgba(26, 18, 11, 0.18);
   transition:
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 240ms ease;
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    outline-color 200ms ease,
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .neon-card-interactive {
@@ -54,75 +59,151 @@ body {
 
 .neon-card-interactive:hover {
   transform: translateY(-4px);
-  border-color: #E5CD87;
+  border-color: #ff4000;
+  outline-color: rgba(255, 64, 0, 0.75);
   box-shadow:
-    0 0 10px #E5CD87,
-    0 0 26px rgba(229, 205, 135, 1),
-    0 0 42px rgba(202, 175, 99, 0.78),
-    0 12px 24px rgba(13, 13, 7, 0.14),
-    inset 0 0 16px rgba(251, 227, 154, 0.85);
+    0 0 12px rgba(255, 64, 0, 0.85),
+    0 0 28px rgba(255, 102, 0, 0.5),
+    inset 0 0 14px rgba(255, 64, 0, 0.22),
+    0 8px 0 rgba(255, 64, 0, 0.38),
+    0 20px 34px rgba(26, 18, 11, 0.22);
 }
 
 .neon-card-interactive:active {
-  transform: translateY(-1px) scale(0.99);
+  transform: translateY(2px) scale(0.99);
+  border-color: #ff4000;
+  outline-color: #ff4000;
+  box-shadow:
+    0 0 16px #ff4000,
+    0 0 32px rgba(255, 64, 0, 0.72),
+    inset 0 0 16px rgba(255, 64, 0, 0.35),
+    0 2px 0 rgba(255, 64, 0, 0.65),
+    0 6px 14px rgba(26, 18, 11, 0.22);
+}
+
+/* Carved Egyptian Pyramid / Meander Frieze Accent */
+.egypt-frieze-border {
+  border-top: 2px solid #9A7225;
+  border-bottom: 2px solid #9A7225;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(154, 114, 37, 0.18) 0px,
+    rgba(154, 114, 37, 0.18) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  height: 7px;
 }
 
 .neon-image-frame {
-  border: 1.5px solid #E5CD87;
+  border: 2px solid #9A7225;
+  outline: 1px solid rgba(229, 179, 64, 0.6);
+  outline-offset: 3px;
   box-shadow:
-    0 0 8px rgba(229, 205, 135, 0.85),
-    0 0 16px rgba(202, 175, 99, 0.45);
+    0 0 10px rgba(229, 179, 64, 0.75),
+    0 6px 0 rgba(154, 114, 37, 0.38),
+    0 12px 22px rgba(26, 18, 11, 0.16);
 }
 
-/* Back & Next Arrow Circle Buttons: Linear Design (#FBE39A & #DDBF6A) + #E5CD87 Border */
+/* Cartouche Arrow Circle Button — border only, neon glow + 3D shadow + #ff4000 on hover/click */
 .arrow-circle-btn {
-  background: linear-gradient(135deg, #FBE39A 0%, #DDBF6A 100%);
-  color: #0D0D07;
-  border: 1.5px solid #E5CD87;
+  background: transparent;
+  color: #1A120B;
+  border: 1.5px solid #9A7225;
+  outline: 1px solid rgba(229, 179, 64, 0.55);
+  outline-offset: 2px;
   box-shadow:
-    0 0 8px rgba(229, 205, 135, 0.85),
-    0 4px 10px rgba(13, 13, 7, 0.1);
+    0 0 7px rgba(229, 179, 64, 0.7),
+    0 3px 0 rgba(154, 114, 37, 0.38),
+    0 6px 12px rgba(26, 18, 11, 0.14);
   transition: all 200ms ease;
 }
 
-.arrow-circle-btn:hover {
+.arrow-circle-btn:hover,
+.arrow-circle-btn:active {
+  border-color: #ff4000;
+  outline-color: #ff4000;
+  color: #ff4000;
   box-shadow:
-    0 0 14px #E5CD87,
-    0 6px 14px rgba(13, 13, 7, 0.16);
+    0 0 12px rgba(255, 64, 0, 0.85),
+    0 3px 0 rgba(255, 64, 0, 0.45),
+    0 8px 16px rgba(26, 18, 11, 0.18);
 }
 
-/* Other UI Elements: #E5CD87 Borders */
+/* Cartouche Outlined Pill */
 .neon-pill {
-  background-color: #F8EBC6;
-  color: #0D0D07;
-  border: 1.5px solid #E5CD87;
-  box-shadow: 0 0 6px rgba(229, 205, 135, 0.65);
+  background: transparent;
+  color: #1A120B;
+  border: 1.5px solid #9A7225;
+  box-shadow:
+    0 0 6px rgba(229, 179, 64, 0.55),
+    0 2px 0 rgba(154, 114, 37, 0.3);
 }
 
 .neon-btn {
-  background: linear-gradient(135deg, #FBE39A 0%, #DDBF6A 100%);
-  color: #0D0D07;
-  border: 1.5px solid #E5CD87;
-  box-shadow: 0 0 8px rgba(229, 205, 135, 0.75);
+  background: transparent;
+  color: #1A120B;
+  border: 1.5px solid #9A7225;
+  outline: 1px solid rgba(229, 179, 64, 0.55);
+  outline-offset: 2px;
+  box-shadow:
+    0 0 8px rgba(229, 179, 64, 0.7),
+    0 4px 0 rgba(154, 114, 37, 0.38),
+    0 8px 16px rgba(26, 18, 11, 0.14);
   transition: all 200ms ease;
 }
 
 .neon-btn:hover {
-  filter: brightness(1.03);
-  box-shadow: 0 0 14px #E5CD87;
+  border-color: #ff4000;
+  outline-color: #ff4000;
+  color: #ff4000;
+  box-shadow:
+    0 0 12px rgba(255, 64, 0, 0.85),
+    0 4px 0 rgba(255, 64, 0, 0.45),
+    0 10px 20px rgba(26, 18, 11, 0.18);
+}
+
+.neon-btn:active {
+  transform: translateY(2px);
+  border-color: #ff4000;
+  outline-color: #ff4000;
+  color: #ff4000;
+  box-shadow:
+    0 0 14px #ff4000,
+    0 1px 0 rgba(255, 64, 0, 0.65);
 }
 
 .neon-btn-dark {
-  background-color: #0D0D07;
+  background-color: #1A120B;
   color: #F8EBC6;
-  border: 1.5px solid #E5CD87;
-  box-shadow: 0 0 10px rgba(229, 205, 135, 0.65);
+  border: 1.5px solid #9A7225;
+  outline: 1px solid rgba(229, 179, 64, 0.6);
+  outline-offset: 2px;
+  box-shadow:
+    0 0 10px rgba(229, 179, 64, 0.75),
+    0 4px 0 rgba(154, 114, 37, 0.5),
+    0 10px 18px rgba(26, 18, 11, 0.22);
   transition: all 200ms ease;
 }
 
 .neon-btn-dark:hover {
-  opacity: 0.92;
-  box-shadow: 0 0 16px #E5CD87;
+  background-color: #ff4000;
+  color: #F8EBC6;
+  border-color: #ff4000;
+  outline-color: #ff4000;
+  box-shadow:
+    0 0 14px rgba(255, 64, 0, 0.9),
+    0 4px 0 rgba(179, 44, 0, 0.65),
+    0 12px 22px rgba(26, 18, 11, 0.24);
+}
+
+.neon-btn-dark:active {
+  transform: translateY(2px);
+  background-color: #ff4000;
+  border-color: #ff4000;
+  box-shadow:
+    0 0 16px #ff4000,
+    0 1px 0 rgba(179, 44, 0, 0.8);
 }
 
 /* Smooth view entrance animation */
@@ -148,15 +229,15 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(202, 175, 99, 0.2);
+  background: rgba(154, 114, 37, 0.12);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CAAF63;
+  background: #9A7225;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #DDBF6A;
+  background: #ff4000;
 }

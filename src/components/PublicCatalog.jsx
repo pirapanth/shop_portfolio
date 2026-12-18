@@ -7,6 +7,7 @@ import { ItemDetail } from './ItemDetail';
 import { IntroVideo } from './IntroVideo';
 import { SHOP_INFO } from '../data/productData';
 import { fetchCategories, fetchItems } from '../services/catalogService';
+import { EgyptianDivider } from './EgyptianOrnaments';
 
 export function PublicCatalog() {
   const [introDone, setIntroDone] = useState(false);
@@ -70,7 +71,7 @@ export function PublicCatalog() {
     : [];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8EBC6] text-[#DDBF6A]">
+    <div className="min-h-screen flex flex-col bg-[#F8EBC6] text-[#1A120B]">
       {!introDone && <IntroVideo onComplete={() => setIntroDone(true)} />}
 
       <div
@@ -85,8 +86,8 @@ export function PublicCatalog() {
 
             {loading ? (
               <div className="max-w-5xl mx-auto px-4 py-12">
-                <div className="neon-card rounded-2xl p-8 flex items-center justify-center gap-3 text-sm font-semibold">
-                  <Loader2 className="w-5 h-5 animate-spin text-[#0D0D07]" />
+                <div className="neon-card rounded-2xl p-8 flex items-center justify-center gap-3 text-sm font-semibold text-[#1A120B]">
+                  <Loader2 className="w-5 h-5 animate-spin text-[#9A7225]" />
                   <span>Loading collections...</span>
                 </div>
               </div>
@@ -94,7 +95,7 @@ export function PublicCatalog() {
               <div className="max-w-5xl mx-auto px-4 py-8">
                 <div className="neon-card rounded-2xl p-6 text-center space-y-3">
                   <AlertCircle className="w-8 h-8 mx-auto text-red-700" />
-                  <p className="font-bold text-sm text-[#0D0D07]">{error}</p>
+                  <p className="font-bold text-sm text-[#1A120B]">{error}</p>
                   <button
                     type="button"
                     onClick={loadCatalog}
@@ -139,8 +140,9 @@ export function PublicCatalog() {
         )}
 
         {/* Clean Public Footer (strictly zero links or references to /dashboard) */}
-        <footer className="py-6 px-4 text-center text-xs text-[#DDBF6A] border-t border-[#E5CD87]">
-          <p className="font-medium">
+        <footer className="py-6 px-4 text-center text-xs text-[#5C4424] border-t border-[#9A7225]/50">
+          <EgyptianDivider className="mb-3" />
+          <p className="font-display font-semibold tracking-wider uppercase text-[#1A120B]">
             © {new Date().getFullYear()} {SHOP_INFO.name} · Custom Gifts &amp; Printing Studio
           </p>
         </footer>
